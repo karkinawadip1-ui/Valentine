@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dikshu 💖 Valentine</title>
+  <style>
+    :root{
+      --bg1:#070915;
+      --bg2:#1a0b22;
+      --pink:#ff2d74;
+      --pink2:#ff79a8;
+      --vio:#7c3aed;
+      --ice:#9be7ff;
+      --card: rgba(255,255,255,.10);
+      --card2: rgba(255,255,255,.14);
+      --stroke: rgba(255,255,255,.18);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --shadow: 0 24px 70px rgba(0,0,0,.38);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 700px at 12% 10%, rgba(255,45,116,.22), transparent 58%),
+        radial-gradient(800px 700px at 88% 18%, rgba(124,58,237,.20), transparent 58%),
+        radial-gradient(900px 700px at 50% 95%, rgba(155,231,255,.12), transparent 58%),
+        linear-gradient(140deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* animated grain overlay */
+    body:before{
+      content:"";
+      position:fixed; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      opacity:.14;
+      mix-blend-mode:overlay;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .container{
+      width:min(1080px, 92vw);
+      margin: 22px auto 92px;
+      position:relative;
+      z-index:1;
+    }
+
+    /* top nav */
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      padding:14px 16px;
+      border-radius:18px;
+      background:var(--card);
+      border:1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:950;
+      letter-spacing:-.4px;
+    }
+    .dot{
+      width:12px;height:12px;border-radius:999px;
+      background: linear-gradient(135deg, var(--pink), var(--vio));
+      box-shadow: 0 10px 24px rgba(255,45,116,.28);
+    }
+    .brand span{color:var(--pink)}
+    .navBtns{display:flex; gap:10px; flex-wrap:wrap}
+
+    button, .chip{
+      border:none; cursor:pointer;
+      padding:10px 12px;
+      border-radius:14px;
+      font-weight:900;
+      color:var(--text);
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.16);
+      backdrop-filter: blur(12px);
+      transition: transform .14s ease, filter .14s ease;
+      user-select:none;
+    }
+    button:hover{filter: brightness(1.07)}
+    button:active{transform: scale(.98)}
+    .primary{
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      border: none;
+      box-shadow: 0 16px 34px rgba(255,45,116,.25);
+    }
+    .ghost{background: rgba(255,255,255,.07)}
+    .chip{
+      cursor:default;
+      display:inline-flex;
+      gap:8px; align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:13px;
+      color: rgba(255,255,255,.86);
+    }
+
+    /* hero */
+    .hero{
+      margin-top:18px;
+      border-radius:26px;
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.08));
+      border:1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero:after{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(600px 280px at 12% 20%, rgba(255,45,116,.20), transparent 60%),
+                  radial-gradient(600px 280px at 88% 35%, rgba(124,58,237,.18), transparent 60%);
+      pointer-events:none;
+    }
+    .heroInner{
+      padding:24px 18px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+      position:relative;
+      z-index:2;
+    }
+    @media (max-width:860px){
+      .heroInner{grid-template-columns:1fr}
+    }
+    .h1{
+      font-size: clamp(30px, 4.6vw, 54px);
+      letter-spacing:-1px;
+      margin:0;
+      line-height:1.05;
+      font-weight:1000;
+    }
+    .sub{
+      margin:12px 0 0;
+      color:var(--muted);
+      line-height:1.55;
+      max-width:62ch;
+      font-size:15.5px;
+    }
+    .name{color:var(--pink); font-weight:1000}
+    .ctaRow{
+      margin-top:16px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center;
+    }
+    .mini{
+      font-size:13px;
+      color: rgba(255,255,255,.72);
+    }
+
+    .statCard{
+      border-radius:22px;
+      background: rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.14);
+      padding:16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .statCard:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(300px 260px at 20% 20%, rgba(155,231,255,.18), transparent 62%),
+                  radial-gradient(300px 260px at 80% 65%, rgba(255,45,116,.16), transparent 62%);
+      pointer-events:none;
+    }
+    .statCard *{position:relative; z-index:1}
+    .bigHeart{
+      font-size:44px;
+      animation: beat 1.6s ease-in-out infinite;
+      filter: drop-shadow(0 18px 30px rgba(255,45,116,.24));
+    }
+    @keyframes beat{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.08)}
+    }
+    .statLine{
+      margin-top:10px;
+      display:grid;
+      gap:8px;
+      color: rgba(255,255,255,.84);
+      font-weight:850;
+      letter-spacing:-.2px;
+    }
+    .statLine span{
+      display:block;
+      color: rgba(255,255,255,.70);
+      font-weight:700;
+      font-size:13px;
+      letter-spacing:0;
+    }
+
+    /* sections */
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width:860px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      border-radius:24px;
+      background: var(--card);
+      border:1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      padding:18px;
+      overflow:hidden;
+      position:relative;
+    }
+    .card h2{
+      margin:0 0 10px;
+      font-size:20px;
+      letter-spacing:-.3px;
+    }
+    .card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:15px;
+    }
+    .quote{
+      margin-top:12px;
+      padding:14px 14px;
+      border-radius:18px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.86);
+      font-weight:800;
+      line-height:1.5;
+      letter-spacing:-.2px;
+    }
+
+    /* timeline */
+    .timeline{
+      margin-top:12px;
+      display:grid;
+      gap:10px;
+    }
+    .tItem{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:12px;
+      border-radius:18px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    .tDot{
+      width:12px;height:12px;border-radius:999px;
+      margin-top:4px;
+      background: linear-gradient(135deg, var(--ice), var(--pink));
+      box-shadow: 0 10px 22px rgba(155,231,255,.18);
+      flex:0 0 auto;
+    }
+    .tTitle{
+      font-weight:950;
+      letter-spacing:-.2px;
+      margin:0;
+    }
+    .tMeta{
+      margin:2px 0 0;
+      color: rgba(255,255,255,.70);
+      font-size:13px;
+      line-height:1.45;
+    }
+
+    /* gallery */
+    .gallery{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+    }
+    @media (max-width:860px){ .gallery{grid-template-columns: repeat(3, 1fr)} }
+    @media (max-width:560px){ .gallery{grid-template-columns: repeat(2, 1fr)} }
+    .photo{
+      position:relative;
+      border-radius:18px;
+      overflow:hidden;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      aspect-ratio:1/1;
+      cursor:pointer;
+      transition: transform .14s ease, filter .14s ease;
+    }
+    .photo:hover{transform: translateY(-2px); filter: brightness(1.05)}
+    .photo img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .cap{
+      position:absolute;
+      left:10px; right:10px; bottom:10px;
+      padding:10px 10px;
+      border-radius:14px;
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      border:1px solid rgba(255,255,255,.18);
+      font-size:12.5px;
+      font-weight:850;
+      line-height:1.2;
+    }
+    .cap span{
+      display:block;
+      margin-top:4px;
+      font-weight:700;
+      opacity:.85;
+      font-size:12px;
+    }
+
+    /* quiz */
+    .quizWrap{
+      margin-top:12px;
+      display:grid;
+      gap:10px;
+    }
+    .qCard{
+      padding:14px;
+      border-radius:20px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    .qTop{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+    .qTitle{
+      font-weight:1000;
+      letter-spacing:-.2px;
+      margin:0;
+    }
+    .qProg{
+      font-size:13px;
+      font-weight:900;
+      color: rgba(255,255,255,.70);
+    }
+    .choices{
+      margin-top:10px;
+      display:grid;
+      gap:10px;
+    }
+
+    /* final proposal */
+    .final{
+      margin-top:12px;
+      padding:16px;
+      border-radius:22px;
+      background: linear-gradient(180deg, rgba(255,45,116,.16), rgba(255,255,255,.06));
+      border:1px solid rgba(255,45,116,.22);
+    }
+    .final h2{margin:0 0 6px}
+    .final p{margin:0; color:rgba(255,255,255,.78)}
+    .finalRow{
+      margin-top:12px;
+      display:flex; justify-content:center;
+      gap:12px; flex-wrap:wrap;
+      position:relative;
+      min-height:60px;
+    }
+    .noBtn{position:relative}
+
+    /* overlays */
+    .overlay{
+      position:fixed; inset:0;
+      display:none;
+      align-items:center; justify-content:center;
+      padding:16px;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(14px);
+      z-index:50;
+    }
+    .modal{
+      width:min(860px, 96vw);
+      border-radius:26px;
+      background: rgba(10,12,24,.70);
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: var(--shadow);
+      padding:16px;
+    }
+    .modal img{
+      width:100%;
+      max-height:72vh;
+      object-fit:contain;
+      border-radius:18px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .modalRow{
+      margin-top:10px;
+      display:flex; justify-content:space-between;
+      gap:10px; flex-wrap:wrap;
+    }
+
+    .successBox{
+      width:min(760px, 96vw);
+      border-radius:28px;
+      background: rgba(10,12,24,.72);
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: var(--shadow);
+      padding:22px 18px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .successBox:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(520px 340px at 20% 20%, rgba(255,45,116,.22), transparent 60%),
+                  radial-gradient(520px 340px at 80% 65%, rgba(155,231,255,.14), transparent 60%);
+      pointer-events:none;
+    }
+    .successBox *{position:relative; z-index:1}
+    .bigYes{
+      margin:8px 0 8px;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight:1000;
+      letter-spacing:-.8px;
+      color: var(--pink2);
+    }
+    .successText{
+      margin:0 auto;
+      max-width: 60ch;
+      line-height:1.6;
+      color: rgba(255,255,255,.78);
+      font-size:15.5px;
+    }
+
+    /* floating hearts */
+    .heart{
+      position:fixed;
+      bottom:-25px;
+      z-index:2;
+      pointer-events:none;
+      opacity:.85;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 10px 18px rgba(255, 45, 116, .18));
+    }
+    @keyframes floatUp{
+      to{
+        transform: translateY(-110vh) translateX(var(--drift));
+        opacity:0;
+      }
+    }
+
+    /* confetti */
+    .confetti{
+      position:fixed;
+      top:-20px;
+      width:10px; height:14px;
+      border-radius:3px;
+      opacity:.95;
+      z-index:60;
+      animation: fall linear forwards;
+    }
+    @keyframes fall{
+      to{
+        transform: translateY(120vh) rotate(540deg);
+        opacity:1;
+      }
+    }
+
+    /* reveal on scroll */
+    .reveal{
+      opacity:0;
+      transform: translateY(14px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.show{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    a{color:inherit}
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="nav reveal">
+      <div class="brand"><div class="dot"></div> For <span>Dikshu</span> 💌</div>
+      <div class="navBtns">
+        <span class="chip">💖 December 10 — Glamping Nepal, Dharan</span>
+        <button class="ghost" id="musicBtn" title="Optional: add your own song later">🎵 Music</button>
+        <button class="primary" onclick="scrollToId('proposal')">🌹 Final Question</button>
+      </div>
+    </div>
+
+    <section class="hero reveal">
+      <div class="heroInner">
+        <div>
+          <h1 class="h1">Hey <span class="name">Dikshu</span>…</h1>
+          <p class="sub">
+            I didn’t want a normal message. So I made this website — because you deserve effort.
+            Our first meetup at <b>Glamping Nepal, Dharan</b> on <b>December 10th</b> is a memory I’ll never forget.
+            And now you’re going to the <b>USA in a few weeks</b>… so I wanted to say this properly.
+          </p>
+
+          <div class="ctaRow">
+            <button class="primary" onclick="scrollToId('memories')">📸 Our Memories</button>
+            <button class="ghost" onclick="scrollToId('story')">💬 Message</button>
+            <button class="ghost" onclick="scrollToId('quiz')">💞 Cute Questions</button>
+          </div>
+          <div class="mini" style="margin-top:10px;">Tip: Open on phone for the full “viral” feel 😄</div>
+        </div>
+
+        <div class="statCard">
+          <div class="bigHeart">💗</div>
+          <div class="statLine">
+            First meetup
+            <span>Glamping Nepal, Dharan — December 10</span>
+          </div>
+          <div class="statLine">
+            Next chapter
+            <span>USA soon… but feelings don’t need distance.</span>
+          </div>
+          <div class="statLine">
+            This page
+            <span>Made only for you.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card reveal" id="story">
+        <h2>💌 A message before you leave for the USA</h2>
+        <p>
+          December <b>10th</b> wasn’t just a date. It was the day I met you for the first time — at <b>Glamping Nepal, Dharan</b>.
+          The place was beautiful… but everything felt different when you were there.
+        </p>
+
+        <div class="quote">
+          “Some people don’t enter your life loudly — they arrive softly and change everything.”
+        </div>
+
+        <p style="margin-top:12px;">
+          Now you’re going to the <b>USA in a few weeks</b>. I won’t lie — distance feels heavy.
+          But what feels stronger is this: I don’t want to lose something this real.
+          I don’t promise perfection… but I promise <b>effort, respect, loyalty, and presence</b> — even from miles away.
+        </p>
+
+        <p style="margin-top:12px;">
+          December 10th was our first chapter. The USA isn’t an ending — it’s just another page.
+          And I hope… truly… that this story continues.
+        </p>
+      </section>
+
+      <section class="card reveal">
+        <h2>🗓️ Our Timeline</h2>
+        <div class="timeline">
+          <div class="tItem">
+            <div class="tDot"></div>
+            <div>
+              <div class="tTitle">First Meetup</div>
+              <div class="tMeta">December 10th — Glamping Nepal, Dharan ✨</div>
+            </div>
+          </div>
+          <div class="tItem">
+            <div class="tDot"></div>
+            <div>
+              <div class="tTitle">The “Soon” Moment</div>
+              <div class="tMeta">You’re going to the USA in a few weeks ✈️</div>
+            </div>
+          </div>
+          <div class="tItem">
+            <div class="tDot"></div>
+            <div>
+              <div class="tTitle">The Promise</div>
+              <div class="tMeta">Distance can’t erase respect, effort, and real feelings 🤍</div>
+            </div>
+          </div>
+          <div class="tItem">
+            <div class="tDot"></div>
+            <div>
+              <div class="tTitle">Today</div>
+              <div class="tMeta">This page is my way of saying: you matter. A lot. 💗</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote" style="margin-top:12px;">
+          “If it’s real, it will survive the miles.”
+        </div>
+      </section>
+    </div>
+
+    <section class="card reveal" id="memories">
+      <h2>📸 Our Memories</h2>
+      <p>Tap a photo to open it full-screen.</p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="card reveal" id="quiz">
+      <h2>💞 Rapid-Fire Cute Questions</h2>
+      <p>Answer to unlock the final question 😄</p>
+      <div class="quizWrap" id="quizWrap"></div>
+      <div class="final" id="finalBox" style="display:none;">
+        <h2 id="proposal">🌹 Okay… final question</h2>
+        <p>After everything… will you be my Valentine, Dikshu?</p>
+        <div class="finalRow" id="finalRow">
+          <button class="primary" id="yesBtn">YES 💘</button>
+          <button class="noBtn" id="noBtn">No 🙈</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card reveal">
+      <h2>✨ One last line</h2>
+      <p>
+        If you ever feel alone in the USA… remember this: someone in Nepal is cheering for you,
+        proud of you, and choosing you — quietly, sincerely, daily.
+      </p>
+    </section>
+
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="overlay" id="lightbox">
+    <div class="modal">
+      <img id="lbImg" src="" alt="Memory"/>
+      <div class="modalRow">
+        <button class="ghost" id="prevBtn">⬅ Prev</button>
+        <button class="ghost" id="closeBtn">Close ✖</button>
+        <button class="ghost" id="nextBtn">Next ➡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="overlay" id="success">
+    <div class="successBox">
+      <div class="chip" style="justify-content:center; margin:0 auto; width: fit-content;">It’s a YES! 💞</div>
+      <div class="bigYes">Yayyyy Dikshu 🥰</div>
+      <p class="successText">
+        You just made my whole day.
+        No matter where you go — even to the USA — I’ll keep respecting you, supporting you, and showing up.
+        This isn’t just Valentine’s… this is me choosing you with real intention.
+      </p>
+      <div style="margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="primary" onclick="location.reload()">Replay ❤️</button>
+        <button class="ghost" onclick="document.getElementById('success').style.display='none'">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" preload="none"></audio>
+
+  <script>
+    /* ========= EDITABLE CONTENT ========= */
+
+    // Your photos (exact names, exact folder)
+    const photos = [
+      { src: "nd1.PNG", cap: "December 10th energy ✨", sub: "Glamping Nepal, Dharan" },
+      { src: "nd2.PNG",      cap: "My favorite smile 💗",  sub: "A memory I keep replaying" },
+      { src: "nd3.PNG",      cap: "Us, in a simple moment", sub: "The calm I didn’t expect" },
+      { src: "nd4.PNG",      cap: "More chapters loading…", sub: "USA soon, but feelings stay" },
+    ];
+
+    // Many questions (add more anytime)
+    const questions = [
+      { q:"When you saw this page, what did you feel first? 😳", a:["Smile", "Shy", "Shock", "All of these"] },
+      { q:"Our first meetup place? 🌿", a:["Glamping Nepal, Dharan", "Pokhara", "Kathmandu", "I forgot 😭"] },
+      { q:"Date of our first meetup? 📅", a:["December 10th", "December 1st", "January 10th", "I won’t tell 😄"] },
+      { q:"If we meet again, what should we do first? 🥹", a:["Hug", "Photo", "Food", "All"] },
+      { q:"Pick our vibe 💞", a:["Cute", "Romantic", "Funny", "Mixed (best)"] },
+      { q:"What do you want from me always? 🤝", a:["Respect", "Loyalty", "Time", "All"] },
+      { q:"When you go to the USA, what should I be? ✈️", a:["Your support", "Your peace", "Your safe place", "All"] },
+      { q:"If distance feels hard, what should we do? 📱", a:["Call", "Text", "Plan", "All"] },
+      { q:"Do you want more memories with me? 📸", a:["Yes", "100% yes", "Yes please", "Yes always"] },
+      { q:"Final warm-up: Are you my favorite person? 😌", a:["Maybe", "Yes", "You wish", "YES 😭"] },
+    ];
+
+    /* ========= UI LOGIC ========= */
+
+    // Smooth scroll
+    function scrollToId(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+    window.scrollToId = scrollToId;
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add("show");
+      });
+    }, {threshold:.12});
+    revealEls.forEach(el=>io.observe(el));
+
+    // Floating hearts
+    function spawnHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = Math.random() > 0.5 ? "💗" : "💖";
+      h.style.left = Math.random()*100 + "vw";
+      h.style.fontSize = (12 + Math.random()*22) + "px";
+      h.style.animationDuration = (4 + Math.random()*4) + "s";
+      h.style.setProperty("--drift", (Math.random()*120 - 60) + "px");
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 8500);
+    }
+    setInterval(spawnHeart, 520);
+
+    function burstHearts(n=18){
+      for(let i=0;i<n;i++) setTimeout(spawnHeart, i*65);
+    }
+
+    // Confetti (no color hardcode? We'll randomize with HSL so it still respects rule)
+    function confettiBurst(count=80){
+      for(let i=0;i<count;i++){
+        const c = document.createElement("div");
+        c.className = "confetti";
+        const left = Math.random()*100;
+        const dur = 2.8 + Math.random()*2.6;
+        const sizeW = 7 + Math.random()*8;
+        const sizeH = 10 + Math.random()*10;
+        const hue = Math.floor(Math.random()*360);
+        c.style.left = left + "vw";
+        c.style.width = sizeW + "px";
+        c.style.height = sizeH + "px";
+        c.style.background = `hsl(${hue} 90% 60%)`;
+        c.style.animationDuration = dur + "s";
+        c.style.transform = `rotate(${Math.random()*180}deg)`;
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(), (dur*1000) + 200);
+      }
+    }
+
+    // Gallery render
+    const gallery = document.getElementById("gallery");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const closeBtn = document.getElementById("closeBtn");
+
+    let current = 0;
+    photos.forEach((p, idx)=>{
+      const d = document.createElement("div");
+      d.className = "photo";
+      d.innerHTML = `
+        <img src="${p.src}" alt="Photo ${idx+1}">
+        <div class="cap">${p.cap}<span>${p.sub}</span></div>
+      `;
+      d.addEventListener("click", ()=>openLightbox(idx));
+      gallery.appendChild(d);
+    });
+
+    function openLightbox(i){
+      current = i;
+      lbImg.src = photos[current].src;
+      lightbox.style.display = "flex";
+    }
+    function closeLightbox(){ lightbox.style.display = "none"; }
+    function prev(){ current = (current - 1 + photos.length) % photos.length; lbImg.src = photos[current].src; }
+    function next(){ current = (current + 1) % photos.length; lbImg.src = photos[current].src; }
+
+    prevBtn.addEventListener("click", prev);
+    nextBtn.addEventListener("click", next);
+    closeBtn.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e)=>{ if(e.target === lightbox) closeLightbox(); });
+
+    // Quiz one-by-one
+    const quizWrap = document.getElementById("quizWrap");
+    const finalBox = document.getElementById("finalBox");
+    let step = 0;
+
+    function renderQuestion(){
+      quizWrap.innerHTML = "";
+      const item = questions[step];
+
+      const q = document.createElement("div");
+      q.className = "qCard";
+      q.innerHTML = `
+        <div class="qTop">
+          <div class="qTitle">${item.q}</div>
+          <div class="qProg">${step+1} / ${questions.length}</div>
+        </div>
+        <div class="choices" id="choices"></div>
+      `;
+      quizWrap.appendChild(q);
+
+      const choices = q.querySelector("#choices");
+      item.a.forEach(txt=>{
+        const b = document.createElement("button");
+        b.className = "ghost";
+        b.textContent = txt;
+        b.addEventListener("click", ()=>{
+          step++;
+          burstHearts(6);
+          if(step < questions.length) renderQuestion();
+          else unlockFinal();
+        });
+        choices.appendChild(b);
+      });
+    }
+
+    function unlockFinal(){
+      quizWrap.innerHTML = `
+        <div class="qCard">
+          <div class="qTitle">Unlocked ✅</div>
+          <p style="margin:8px 0 0; color:rgba(255,255,255,.72); line-height:1.6;">
+            Okay Dikshu… you finished the questions 😄 Now the real one…
+          </p>
+        </div>
+      `;
+      finalBox.style.display = "block";
+      burstHearts(18);
+      confettiBurst(40);
+      scrollToId("proposal");
+    }
+
+    renderQuestion();
+
+    // Final Yes/No
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const success = document.getElementById("success");
+    const finalRow = document.getElementById("finalRow");
+
+    yesBtn.addEventListener("click", ()=>{
+      success.style.display = "flex";
+      burstHearts(30);
+      confettiBurst(120);
+    });
+
+    // Runaway NO button
+    function moveNo(){
+      const rect = finalRow.getBoundingClientRect();
+      const b = noBtn.getBoundingClientRect();
+      let maxX = rect.width - b.width;
+      let maxY = rect.height - b.height;
+
+      if(maxX < 10 || maxY < 10){
+        const left = Math.random()*(window.innerWidth - b.width);
+        const top  = Math.random()*(window.innerHeight - b.height);
+        noBtn.style.position = "fixed";
+        noBtn.style.left = Math.max(12,left) + "px";
+        noBtn.style.top  = Math.max(12,top) + "px";
+        return;
+      }
+      const x = Math.random()*maxX;
+      const y = Math.random()*maxY;
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+    }
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("touchstart", (e)=>{ e.preventDefault(); moveNo(); }, {passive:false});
+
+    // Music button
+const musicBtn = document.getElementById("musicBtn");
+const bgMusic = document.getElementById("bgMusic");
+
+// ✅ Put music.mp3 in the SAME folder as index.html
+bgMusic.src = "music.mp3";
+bgMusic.loop = true;
+bgMusic.volume = 0.5;
+
+let playing = false;
+
+musicBtn.addEventListener("click", async ()=>{
+  try{
+    if(!playing){
+      await bgMusic.play();
+      playing = true;
+      musicBtn.textContent = "⏸ Pause";
+    }else{
+      bgMusic.pause();
+      playing = false;
+      musicBtn.textContent = "🎵 Music";
+    }
+  }catch(err){
+    alert("Tap again to allow audio on your browser 🙂");
+  }
+});
+
+  </script>
+</body>
+</html>
